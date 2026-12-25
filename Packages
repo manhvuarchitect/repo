@@ -1,0 +1,19 @@
+Package: ru.computershik.troubadour
+Version: 1.3-youtube-mod
+Architecture: iphoneos-arm
+Maintainer: Tomkids
+Depends: firmware (>= 5.1), uikittools, appsync
+Filename: ./debs/youtube-troubadour-1.3.deb
+Size: 2411942
+MD5sum: 4b7e537eaffee223c8a03c04711d2983
+SHA1: 455f23b60c38a0475a23032e49162c5f3958d56f
+SHA256: 2ac33f173423055d0807ff5ff110403bcbbeac873e1de8e126f7f61b84077ace
+Section: AppStore Apps
+Homepage: https://github.com/tomkidsrepos/AppStores
+Description: The decrypted ipa file: gdrive_app_1HL80pzq7aZk9D9Nkc8temfKee6WJxVUX.ipa converted to .deb automatically by https://alex-free.github.io/ipa2deb .
+Author: Tomkids
+Depiction: https://github.com/tomkidsrepos/AppStores
+Icon: https://tomkidsrepo.cloud/CydiaIcon.png?v=2
+Name: YouTube (Troubadour Mod)
+Sponsor: Tomkids
+

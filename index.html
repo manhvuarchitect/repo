@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midar Legacy Repo — iOS 8.4.1 Cydia Repository</title>
+  <style>
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #f2f2f7;
+      color: #1c1c1e;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .hero {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e5e5ea;
+      margin-bottom: 20px;
+      -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background-color: #e8f2ff;
+      color: #0066cc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111111;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: #636366;
+      font-size: 15px;
+    }
+    .actions {
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .btn-primary {
+      background-color: #007aff;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #0062cc;
+    }
+    .btn-secondary {
+      background-color: #e5e5ea;
+      color: #1c1c1e;
+    }
+    .btn-secondary:hover {
+      background-color: #d1d1d6;
+    }
+    .repo-url-box {
+      background-color: #f9f9fb;
+      border: 1px solid #e5e5ea;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #3a3a3c;
+      word-break: break-all;
+    }
+    .toolbar {
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      background-color: #ffffff;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #007aff;
+    }
+    .pkg-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e5ea;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .pkg-header {
+      margin-bottom: 6px;
+    }
+    .pkg-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111111;
+      margin-right: 8px;
+    }
+    .pkg-version {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #f2f2f7;
+      color: #3a3a3c;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .pkg-meta {
+      font-size: 12px;
+      color: #8e8e93;
+      margin-bottom: 8px;
+    }
+    .pkg-desc {
+      font-size: 14px;
+      color: #3a3a3c;
+      margin: 0 0 10px;
+      white-space: pre-line;
+    }
+    .pkg-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #007aff;
+      text-decoration: none;
+    }
+    .pkg-link:hover {
+      text-decoration: underline;
+    }
+    .empty-state {
+      background-color: #ffffff;
+      border: 1px dashed #c7c7cc;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: #636366;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: #8e8e93;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">iOS 8.4.1 &bull; iphoneos-arm</div>
+      <h1>Midar Legacy Repo</h1>
+      <p class="subtitle">Kho lưu trữ tweak cá nhân cho iOS 8.4.1</p>
+
+      <div class="actions">
+        <a id="cydia-btn" class="btn btn-primary" href="#">Thêm vào Cydia</a>
+        <button id="copy-btn" class="btn btn-secondary" type="button">Sao chép URL Repo</button>
+      </div>
+
+      <div class="repo-url-box" id="repo-url-display">Đang xác định URL...</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="section-title">Danh sách gói (<span id="pkg-count">0</span>)</div>
+      <input id="search-input" class="search-input" type="search" placeholder="Tìm theo tên, bundle ID, mô tả...">
+    </div>
+
+    <div id="pkg-list">
+      <div class="empty-state">Đang tải danh sách gói từ file <code>Packages</code>...</div>
+    </div>
+
+    <div class="footer">
+      Static Cydia APT Repository &bull; Hosted on GitHub Pages
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var rawHref = window.location.href.split("#")[0].split("?")[0];
+      var repoUrl = rawHref.replace(/\/index\.html?$/i, "/");
+      if (repoUrl.charAt(repoUrl.length - 1) !== "/") {
+        repoUrl += "/";
+      }
+
+      var cydiaBtn = document.getElementById("cydia-btn");
+      var copyBtn = document.getElementById("copy-btn");
+      var urlDisplay = document.getElementById("repo-url-display");
+      var pkgListEl = document.getElementById("pkg-list");
+      var pkgCountEl = document.getElementById("pkg-count");
+      var searchInput = document.getElementById("search-input");
+
+      urlDisplay.textContent = repoUrl;
+      cydiaBtn.href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + encodeURIComponent(repoUrl);
+
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(repoUrl).then(function () {
+            copyBtn.textContent = "Đã sao chép!";
+            setTimeout(function () {
+              copyBtn.textContent = "Sao chép URL Repo";
+            }, 1800);
+          }, function () {
+            window.prompt("Sao chép URL Repo:", repoUrl);
+          });
+        } else {
+          window.prompt("Sao chép URL Repo:", repoUrl);
+        }
+      };
+
+      var allPackages = [];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatBytes(bytesStr) {
+        var n = parseInt(bytesStr, 10);
+        if (isNaN(n) || n <= 0) {
+          return "";
+        }
+        if (n < 1024) {
+          return n + " B";
+        }
+        if (n < 1048576) {
+          return (n / 1024).toFixed(1) + " KB";
+        }
+        return (n / 1048576).toFixed(2) + " MB";
+      }
+
+      function parsePackages(text) {
+        var blocks = text.replace(/\r\n/g, "\n").split(/\n{2,}/);
+        var items = [];
+        for (var i = 0; i < blocks.length; i++) {
+          var block = blocks[i].replace(/^\s+|\s+$/g, "");
+          if (!block) {
+            continue;
+          }
+          var lines = block.split("\n");
+          var pkg = {};
+          var lastKey = null;
+          for (var j = 0; j < lines.length; j++) {
+            var line = lines[j];
+            if ((line.charAt(0) === " " || line.charAt(0) === "\t") && lastKey) {
+              var cont = line.replace(/^\s+/, "");
+              pkg[lastKey] += "\n" + (cont === "." ? "" : cont);
+            } else {
+              var colonIdx = line.indexOf(":");
+              if (colonIdx > 0) {
+                var key = line.substring(0, colonIdx).replace(/^\s+|\s+$/g, "").toLowerCase();
+                var val = line.substring(colonIdx + 1).replace(/^\s+/, "");
+                pkg[key] = val;
+                lastKey = key;
+              }
+            }
+          }
+          if (pkg["package"]) {
+            items.push(pkg);
+          }
+        }
+        return items;
+      }
+
+      function renderPackages(filterText) {
+        var q = (filterText || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+        var filtered = [];
+        for (var i = 0; i < allPackages.length; i++) {
+          var p = allPackages[i];
+          if (!q) {
+            filtered.push(p);
+            continue;
+          }
+          var haystack = (
+            (p["name"] || "") + " " +
+            (p["package"] || "") + " " +
+            (p["section"] || "") + " " +
+            (p["description"] || "") + " " +
+            (p["author"] || "")
+          ).toLowerCase();
+          if (haystack.indexOf(q) !== -1) {
+            filtered.push(p);
+          }
+        }
+
+        pkgCountEl.textContent = String(filtered.length);
+
+        if (allPackages.length === 0) {
+          pkgListEl.innerHTML =
+            '<div class="empty-state">Chưa có gói nào trong kho lưu trữ.<br>Hãy thêm file <code>.deb</code> vào thư mục <code>debs/</code> và chạy <code>./update.sh</code> (hoặc push lên nhánh <code>main</code>).</div>';
+          return;
+        }
+
+        if (filtered.length === 0) {
+          pkgListEl.innerHTML = '<div class="empty-state">Không tìm thấy gói nào khớp với từ khóa.</div>';
+          return;
+        }
+
+        var html = "";
+        for (var k = 0; k < filtered.length; k++) {
+          var item = filtered[k];
+          var title = item["name"] || item["package"];
+          var version = item["version"] ? "v" + item["version"] : "";
+          var metaParts = [item["package"]];
+          if (item["section"]) {
+            metaParts.push(item["section"]);
+          }
+          if (item["architecture"]) {
+            metaParts.push(item["architecture"]);
+          }
+          var sizeLabel = formatBytes(item["size"]);
+          if (sizeLabel) {
+            metaParts.push(sizeLabel);
+          }
+          if (item["author"] || item["maintainer"]) {
+            metaParts.push(item["author"] || item["maintainer"]);
+          }
+
+          html += '<div class="pkg-card">';
+          html += '<div class="pkg-header">';
+          html += '<span class="pkg-name">' + escapeHtml(title) + '</span>';
+          if (version) {
+            html += '<span class="pkg-version">' + escapeHtml(version) + '</span>';
+          }
+          html += '</div>';
+          html += '<div class="pkg-meta">' + escapeHtml(metaParts.join(" • ")) + '</div>';
+          if (item["description"]) {
+            html += '<p class="pkg-desc">' + escapeHtml(item["description"]) + '</p>';
+          }
+          if (item["filename"]) {
+            html += '<a class="pkg-link" href="' + escapeHtml(item["filename"]) + '">Tải trực tiếp (.deb)</a>';
+          }
+          html += '</div>';
+        }
+        pkgListEl.innerHTML = html;
+      }
+
+      searchInput.oninput = function () {
+        renderPackages(searchInput.value);
+      };
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "Packages?t=" + new Date().getTime(), true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) {
+          return;
+        }
+        if (xhr.status === 200) {
+          allPackages = parsePackages(xhr.responseText);
+          renderPackages(searchInput.value);
+        } else if (xhr.status === 404) {
+          allPackages = [];
+          renderPackages("");
+        } else {
+          pkgListEl.innerHTML =
+            '<div class="empty-state">Không thể tải file <code>Packages</code> (HTTP ' + xhr.status + ').</div>';
+        }
+      };
+      xhr.send();
+    })();
+  </script>
+</body>
+</html>
