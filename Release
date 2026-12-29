@@ -6,3 +6,15 @@ Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: ManhVuArchitect Cydia Repository
+MD5Sum:
+ e4aa2def35a1cd0d95db27bca255d2f3 776 Packages
+ dabb0a398a5ec13c57f10346856cd584 588 Packages.bz2
+ dc17d7a9b207b7833ce521bd3226aaa7 516 Packages.gz
+SHA1:
+ 7743a661d5ec6c17702e3ec47590a60fbf98d2c9 776 Packages
+ 9dc5d4c50ba77a197dea8d0a38ee856e37adcda9 588 Packages.bz2
+ 753be7dc1e541e534ca211641c452f5f34071ad3 516 Packages.gz
+SHA256:
+ 7716be6d67d99a4aa2a9f13a4beda6f159838221f27c5202ea9675bdab0d3b1e 776 Packages
+ f0221ad7fc925bfde13a7976b342415f5c423645cede5b182ab27a39461dcb10 588 Packages.bz2
+ 343d22240487bf475fd0d7b9a29edf67eef06ec716cf43b9c6ca21ed615ec1f5 516 Packages.gz

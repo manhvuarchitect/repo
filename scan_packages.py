@@ -142,7 +142,7 @@ def build_package_entry(deb_path: Path, repo_root: Path) -> str:
     rel_path = deb_path.relative_to(repo_root).as_posix()
 
     extra_lines = [
-        f"Filename: {rel_path}",
+        f"Filename: ./{rel_path}",
         f"Size: {hashes['Size']}",
         f"MD5sum: {hashes['MD5sum']}",
         f"SHA1: {hashes['SHA1']}",
@@ -169,6 +169,47 @@ def write_packages_files(repo_root: Path, entries: list[str]) -> None:
         bz2_f.write(bz2.compress(raw_bytes))
 
 
+def update_release_checksums(repo_root: Path) -> None:
+    """Update MD5Sum, SHA1, and SHA256 sections in `Release` if it exists."""
+    release_path = repo_root / "Release"
+    if not release_path.is_file():
+        return
+
+    raw_text = release_path.read_text(encoding="utf-8", errors="replace")
+    lines = raw_text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+    header_lines: list[str] = []
+    skip_section = False
+    for line in lines:
+        if line.startswith(("MD5Sum:", "SHA1:", "SHA256:")):
+            skip_section = True
+            continue
+        if skip_section:
+            if line.startswith((" ", "\t")):
+                continue
+            skip_section = False
+        if line.strip() or header_lines:
+            header_lines.append(line)
+
+    while header_lines and not header_lines[-1].strip():
+        header_lines.pop()
+
+    index_names = ["Packages", "Packages.bz2", "Packages.gz"]
+    md5_lines = ["MD5Sum:"]
+    sha1_lines = ["SHA1:"]
+    sha256_lines = ["SHA256:"]
+
+    for name in index_names:
+        data = (repo_root / name).read_bytes()
+        size = len(data)
+        md5_lines.append(f" {hashlib.md5(data).hexdigest()} {size} {name}")
+        sha1_lines.append(f" {hashlib.sha1(data).hexdigest()} {size} {name}")
+        sha256_lines.append(f" {hashlib.sha256(data).hexdigest()} {size} {name}")
+
+    new_content = "\n".join(header_lines + md5_lines + sha1_lines + sha256_lines) + "\n"
+    release_path.write_bytes(new_content.encode("utf-8"))
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parent
     debs_dir = repo_root / "debs"
@@ -192,8 +233,9 @@ def main() -> int:
             return 1
 
     write_packages_files(repo_root, entries)
+    update_release_checksums(repo_root)
     print(
-        f"Generated Packages, Packages.gz, and Packages.bz2 "
+        f"Generated Packages, Packages.gz, Packages.bz2, and updated Release "
         f"({len(entries)} package(s))."
     )
     return 0
